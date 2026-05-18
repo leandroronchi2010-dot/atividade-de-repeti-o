@@ -1,23 +1,16 @@
 let numero;
+let soma = 0;
+let contador = 0;
 
-//  'while' vai rodar até que o usuário digite um número válido
 while (true) {
-    numero = parseInt(prompt("Digite um número para ver a tabuada:"));
+  numero = Number(prompt("Digite um número (0 para parar):"));
 
-    // O isNaN(numero) verifica se foi digitado um numero
-    if (isNaN(numero)) {
-        alert("Ops! Isso não é um número válido. Tente novamente.");
-    } else {
-        // Se for um número ele prosseguira
-        break;
-    }
-}
-let resultado = "";
+  if (numero === 0) {
+    break;
+  }
 
-for (let i = 1; i <= 10; i++) {
-
-    let multiplicacao = numero * i;
-    resultado = resultado + (`${numero} x ${i} = ${multiplicacao}\n`);
+  soma += numero;
+  contador++;
 }
 
-alert(resultado);
+alert("Soma dos números: " + soma + "\nQuantidade de números digitados: " + contador);
