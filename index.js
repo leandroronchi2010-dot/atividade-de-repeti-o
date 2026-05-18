@@ -1,22 +1,23 @@
-let menu = true;
-let respostas = 0;
+let numero;
 
-while (menu == true) {
-    respostas = Number(prompt("(1) inserir produto\n(2) listas produto\n(3) sair"));
-    switch (respostas) {
-        case 1:
-            alert("voce escolheu adicionar um produto. ")
-            respostas = 0
-            break;
-        case 2:
-            alert("voce escolheu listar os produto. ")
-            respostas = 0
-            break;
-        case 3:
-            menu = false
-            break;
-        default:
-            alert("voce nao escolheu uma opção valida. ")
-            break;
+//  'while' vai rodar até que o usuário digite um número válido
+while (true) {
+    numero = parseInt(prompt("Digite um número para ver a tabuada:"));
+
+    // O isNaN(numero) verifica se foi digitado um numero
+    if (isNaN(numero)) {
+        alert("Ops! Isso não é um número válido. Tente novamente.");
+    } else {
+        // Se for um número ele prosseguira
+        break;
     }
 }
+let resultado = "";
+
+for (let i = 1; i <= 10; i++) {
+
+    let multiplicacao = numero * i;
+    resultado = resultado + (`${numero} x ${i} = ${multiplicacao}\n`);
+}
+
+alert(resultado);
